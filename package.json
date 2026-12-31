@@ -1,0 +1,22 @@
+{
+  "name": "ai-agent-approval-demo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "agent": "node --experimental-strip-types --no-warnings src/main.ts",
+    "eval": "node --experimental-strip-types --no-warnings src/eval.ts",
+    "check": "tsc",
+    "test": "node --experimental-strip-types --no-warnings --test test/agent.test.ts test/models.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
