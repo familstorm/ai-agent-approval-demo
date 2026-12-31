@@ -29,16 +29,19 @@ export function claudeCode(): Model {
   const args = [
     "-p", "--safe-mode", "--strict-mcp-config", "--no-session-persistence", "--tools", "",
     "--model", "opus", "--system-prompt", SYSTEM,
-    "--json-schema", JSON.stringify(z.toJSONSchema(Decision)), "--output-format", "json",
+    "--json-schema", JSON.stringify(z.toJSONSchema(Decision, { target: "draft-7" })), "--output-format", "json",
   ];
   return (request) =>
     new Promise((resolve, reject) => {
       const p = spawn("claude", args, { cwd: tmpdir(), timeout: 120_000 });
       let out = "";
+      let err = "";
       p.stdout.on("data", (d) => (out += d));
+      p.stderr.on("data", (d) => (err += d));
       p.on("error", reject);
       p.on("close", (code) => {
         try {
+          if (!out) throw new Error(`claude: ${err.trim() || `stopped with code ${code}`}`);
           const res = JSON.parse(out);
           if (code !== 0 || res.is_error) throw new Error(`claude: ${res.result}`);
           resolve(Decision.parse(res.structured_output));
