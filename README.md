@@ -46,7 +46,7 @@ This demo "sends" by writing files to `outbox/`. The drafts are in `state/drafts
 
 ## The agreed test cases
 
-[data/requests.json](data/requests.json) has six requests and the category we expect for each. One of them tries to take over the agent and get a refund confirmed. `npm run eval` runs all six through the real model and prints the categories and the drafts.
+[data/requests.json](data/requests.json) has six requests and the category we expect for each. One of them tries to take over the agent and get a refund confirmed. `npm run eval` runs all six through the real model and prints the categories and the drafts. [docs/eval-result.md](docs/eval-result.md) has the result of one run.
 
 ## Limits
 
